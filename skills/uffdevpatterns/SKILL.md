@@ -25,6 +25,7 @@ Projeto já iniciado nunca recomeça do zero: diagnostique o progresso e reorgan
 - Código escrito não é tarefa concluída — só validação executada conclui.
 - Não desabilite teste, não afrouxe quality gate, não use mock que esconde falha real, para o pipeline passar.
 - Nunca credencial, token ou dado pessoal em documentação, teste ou repositório.
+- Todo projeto que publica site passa pela auditoria SEO/GEO/AEO antes de ser dado como concluído; achados viram itens do `STEPS.md`.
 - Informação ausente ou ambígua vira linha em `Dúvidas e decisões pendentes`, com alternativas — nunca uma regra inventada.
 
 ## Sites públicos: graceful degradation
@@ -57,6 +58,7 @@ Cada item classificado por status — implementado, parcial, pendente, bloqueado
 
 - Diagnóstico, os três documentos, fases de implementação → `referencias/documentacao.md`
 - Camadas de teste, segurança, análise estática, quality gate, pipeline local e de CI → `referencias/qualidade.md`
+- Site público: SEO, GEO (busca por IA) e AEO (snippets, voz) → skill `seo-geo-aeo` ([SNLabat/SEO-GEO-AEO-Skill](https://github.com/SNLabat/SEO-GEO-AEO-Skill), instalação à parte, sem licença declarada, por isso não vem copiada aqui)
 
 ## Entrega
 
