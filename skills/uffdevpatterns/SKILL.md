@@ -1,6 +1,6 @@
 ---
 name: uffdevpatterns
-description: Fundação de qualquer projeto de software - entender o estado real antes de mexer, manter REQUIREMENTS.md, ARCHITECTURE.md e STEPS.md vivos, implementar em fases incrementais e sustentar a camada de testes, segurança, quality gate e CI/CD. Use ao iniciar um projeto, ao retomar um projeto existente, antes de implementar funcionalidade nova ou mudança estrutural, ao planejar ou replanejar fases, ao escrever ou corrigir testes, ao configurar lint, tipagem ou análise estática, ao montar ou consertar pipeline local ou de CI, e antes de declarar qualquer tarefa concluída.
+description: Fundação de qualquer projeto de software - entender o estado real antes de mexer, manter REQUIREMENTS.md, ARCHITECTURE.md e STEPS.md vivos, implementar em fases incrementais e sustentar a camada de testes, segurança, quality gate e CI/CD. Use ao iniciar um projeto, ao retomar um projeto existente, antes de implementar funcionalidade nova ou mudança estrutural, ao planejar ou replanejar fases, ao escrever ou corrigir testes, ao configurar lint, tipagem ou análise estática, ao montar ou consertar pipeline local ou de CI, ao construir ou publicar site público, e antes de declarar qualquer tarefa concluída.
 ---
 
 # UFFdevPatterns — documentação e qualidade
@@ -26,6 +26,18 @@ Projeto já iniciado nunca recomeça do zero: diagnostique o progresso e reorgan
 - Não desabilite teste, não afrouxe quality gate, não use mock que esconde falha real, para o pipeline passar.
 - Nunca credencial, token ou dado pessoal em documentação, teste ou repositório.
 - Informação ausente ou ambígua vira linha em `Dúvidas e decisões pendentes`, com alternativas — nunca uma regra inventada.
+
+## Sites públicos: graceful degradation
+
+Todo projeto com site público aplica graceful degradation no HTML: mesmo sem JavaScript e sem CSS, o conteúdo continua acessível e indexável por mecanismos de busca.
+
+- O HTML entregue pelo servidor traz o conteúdo inteiro de cada página (títulos, textos, links, navegação, rodapé, formulários, links de download), na ordem de leitura correta. `<div id="root"></div>` vazio, esqueleto ou resumo não passam.
+- SPA (React, Vue etc.) exige pré-renderização ou SSR de cada rota pública. JavaScript só melhora o que já está no HTML; nunca é condição para ler.
+- Links são `<a href>` de verdade e formulários funcionam por envio comum; nada essencial depende de `onclick`.
+- Conteúdo escondido por CSS até o JS revelar (animação de entrada, opacidade 0) só some por uma classe que o próprio JS liga. Sem JS, aparece.
+- HTML semântico: um `h1`, hierarquia de títulos, `nav`/`main`/`footer`, `alt` nas imagens, `label` nos campos, `title` e `meta description` por página.
+
+**Como provar**, antes de declarar concluído: busque o HTML cru de cada rota (`curl`) e confira o texto; abra no navegador com JavaScript e CSS desligados e leia a página inteira; repita com tudo ligado para ver que nada quebrou. Relate o resultado do teste, não a intenção.
 
 ## Preservação
 
