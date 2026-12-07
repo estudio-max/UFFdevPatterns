@@ -1,6 +1,6 @@
 # UFFdevPatterns
 
-Skill de agente (Claude Code / Agent Skills) com o padrão de trabalho usado nos projetos: **entender e documentar antes de mexer, provar com teste e pipeline depois de mexer.**
+Plugin do Claude Code (e skill de agente) com o padrão de trabalho usado nos projetos: **entender e documentar antes de mexer, provar com teste e pipeline depois de mexer.**
 
 Reúne duas disciplinas que só funcionam juntas:
 
@@ -11,22 +11,37 @@ Reúne duas disciplinas que só funcionam juntas:
 
 | Arquivo | Papel |
 |---|---|
-| `SKILL.md` | Ordem de trabalho, gates inegociáveis e regras de preservação |
-| `referencias/documentacao.md` | Checklists do diagnóstico, dos três documentos e das fases |
-| `referencias/qualidade.md` | Camadas de teste, quality gate, pipeline e verificação final |
+| `.claude-plugin/` | Manifesto do plugin e do marketplace |
+| `skills/uffdevpatterns/SKILL.md` | Ordem de trabalho, gates inegociáveis e regras de preservação |
+| `skills/uffdevpatterns/referencias/documentacao.md` | Checklists do diagnóstico, dos três documentos e das fases |
+| `skills/uffdevpatterns/referencias/qualidade.md` | Camadas de teste, quality gate, pipeline e verificação final |
 
 ## Instalação
 
-```bash
-git clone https://github.com/estudio-max/UFFdevPatterns ~/.claude/skills/uffdevpatterns
+### Claude Code, como plugin (recomendado)
+
+```
+/plugin marketplace add estudio-max/UFFdevPatterns
+/plugin install uffdevpatterns@estudio-max
 ```
 
-Instalada em `~/.claude/skills/`, vale para todos os projetos da máquina. Para um projeto só, clone em `.claude/skills/uffdevpatterns` dentro do repositório.
+Atualiza com `/plugin marketplace update estudio-max`. No plugin, a skill aparece como `uffdevpatterns:uffdevpatterns`.
 
-No **Codex**, clone em `~/.codex/skills/uffdevpatterns` e aponte para ela no `~/.codex/AGENTS.md` (ou no `AGENTS.md` do projeto), já que lá as instruções chegam por esse arquivo:
+### Claude Code, como skill avulsa
+
+```bash
+git clone https://github.com/estudio-max/UFFdevPatterns /tmp/uffdevpatterns
+cp -r /tmp/uffdevpatterns/skills/uffdevpatterns ~/.claude/skills/
+```
+
+Em `~/.claude/skills/` vale para todos os projetos; em `.claude/skills/` dentro do repositório, só para ele. Quem clonou o repositório inteiro em `~/.claude/skills/uffdevpatterns` antes da versão de plugin deve trocar pela instalação acima: o `SKILL.md` saiu da raiz.
+
+### Codex
+
+Clone o repositório e aponte para a skill no `~/.codex/AGENTS.md` (ou no `AGENTS.md` do projeto):
 
 ```markdown
-Siga a skill UFFdevPatterns: leia `~/.agents/skills/uffdevpatterns/SKILL.md` antes de mexer no projeto,
+Siga a skill UFFdevPatterns: leia `<onde clonou>/skills/uffdevpatterns/SKILL.md` antes de mexer no projeto,
 ao planejar fases, ao mexer em testes ou CI, e antes de declarar tarefa concluída.
 ```
 
@@ -39,7 +54,8 @@ O nome da pasta e o campo `name` do frontmatter precisam ficar em minúsculas �
 A skill entra sozinha ao iniciar ou retomar um projeto, antes de funcionalidade nova ou mudança estrutural, ao planejar fases, ao escrever ou corrigir testes, ao configurar lint/tipagem/análise estática, ao montar pipeline e antes de declarar qualquer tarefa concluída. Também dá para chamar direto:
 
 ```
-/uffdevpatterns
+/uffdevpatterns            (skill avulsa)
+/uffdevpatterns:uffdevpatterns   (plugin)
 ```
 
 ## Licença

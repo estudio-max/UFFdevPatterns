@@ -1,0 +1,16 @@
+{
+  "name": "estudio-max",
+  "owner": {
+    "name": "estudio-max"
+  },
+  "metadata": {
+    "description": "Plugins do estudio-max para Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "uffdevpatterns",
+      "source": "./",
+      "description": "Documentar antes de mexer, provar com teste e pipeline depois de mexer."
+    }
+  ]
+}
