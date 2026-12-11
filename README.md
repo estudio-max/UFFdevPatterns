@@ -15,6 +15,7 @@ Reúne duas disciplinas que só funcionam juntas:
 | `skills/uffdevpatterns/SKILL.md` | Ordem de trabalho, gates inegociáveis e regras de preservação |
 | `skills/uffdevpatterns/referencias/documentacao.md` | Checklists do diagnóstico, dos três documentos e das fases |
 | `skills/uffdevpatterns/referencias/qualidade.md` | Camadas de teste, quality gate, pipeline e verificação final |
+| `skills/dossie-consultor/SKILL.md` | Dossiê de um módulo para consultor externo (pessoa ou outra IA): regras de negócio sem código, formato de resposta pedido ao consultor e triagem da resposta |
 
 ## Instalação
 
@@ -57,6 +58,17 @@ A skill entra sozinha ao iniciar ou retomar um projeto, antes de funcionalidade 
 /uffdevpatterns            (skill avulsa)
 /uffdevpatterns:uffdevpatterns   (plugin)
 ```
+
+### Dossiê para consultor externo
+
+Quando um módulo fica complexo e vale ouvir outro olhar (uma pessoa experiente ou outra IA, como Kimi ou DeepSeek), peça no chat:
+
+```
+execute a skill dossie-consultor <módulo>
+/uffdevpatterns:dossie-consultor <módulo>   (plugin)
+```
+
+A sessão gera `docs/consultoria/AAAA-MM-DD-<módulo>.md`: contexto do projeto em uma página, dados, regras de negócio numeradas, medições com incerteza, decisões descartadas, fraquezas conhecidas e perguntas ao consultor. Não leva código nem dado pessoal. Quando a resposta voltar, cole-a no chat: a skill salva, faz as checagens baratas e tria ponto a ponto (procede? ação, custo). Nenhuma regra muda sem decisão sua.
 
 ## Licença
 

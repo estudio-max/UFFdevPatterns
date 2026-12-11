@@ -1,6 +1,6 @@
 {
   "name": "uffdevpatterns",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Padrão de trabalho dos projetos: entender e documentar antes de mexer (REQUIREMENTS, ARCHITECTURE, STEPS), provar com teste, quality gate e CI depois de mexer.",
   "author": { "name": "estudio-max" },
   "homepage": "https://github.com/estudio-max/UFFdevPatterns",

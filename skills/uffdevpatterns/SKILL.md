@@ -59,6 +59,7 @@ Cada item classificado por status — implementado, parcial, pendente, bloqueado
 - Diagnóstico, os três documentos, fases de implementação → `referencias/documentacao.md`
 - Camadas de teste, segurança, análise estática, quality gate, pipeline local e de CI → `referencias/qualidade.md`
 - Site público: SEO, GEO (busca por IA) e AEO (snippets, voz) → skill `seo-geo-aeo` ([SNLabat/SEO-GEO-AEO-Skill](https://github.com/SNLabat/SEO-GEO-AEO-Skill), instalação à parte, sem licença declarada, por isso não vem copiada aqui)
+- Módulo complexo, antes de mudança estrutural de regra de negócio, ou quando se quer outro olhar → skill `dossie-consultor` (neste plugin): gera um dossiê .md autocontido, sem código, para um consultor externo (pessoa ou outra IA) criticar as regras, e faz a triagem da resposta
 
 ## Entrega
 
