@@ -46,6 +46,8 @@ Marque cada afirmação com um destes níveis:
 - **[provável]:** depende de uma checagem barata, e diga qual;
 - **[palpite]:** opinião informada.
 
+Toda afirmação jurídica ou de jurisprudência marcada como [certeza] traz a fonte conferível (número da norma ou da decisão e onde achá-la). Sem fonte, marque [provável].
+
 ## 1. O projeto em uma página
 O que é, para quem, o problema público que resolve, de onde vêm os dados, o que entrega (site, painel, relatório),
 e os limites que nos impusemos (legais, éticos, de privacidade). No máximo 250 palavras.
@@ -95,6 +97,8 @@ Todo termo técnico, jurídico, estatístico ou sigla que aparece acima.
 - **Verificado separado de suposto.** Marque **[não verificado]** o que não foi conferido contra dado ou fonte real.
 - **Números com data e origem**, e incerteza quando houver (intervalo de confiança, tamanho da amostra).
 - **Dizer o que já se faz contra cada viés óbvio** (tamanho, homônimo, contador em comum, vazamento, quem é excluído do universo e por quê). Sem isso, o consultor gasta a crítica no que já está resolvido. Lição do primeiro uso, em 11/12/2026.
+- **Conferir na base antes de citar um risco.** Se o dossiê diz que um campo pode ter certo valor ("pode incluir procurador"), confira os valores reais primeiro. Um risco que não existe vira crítica e ação inútil do consultor. Lição de 11/12/2026.
+- **Dizer exatamente qual parte do dado é incompleta** (entradas ou saídas, antes de qual data, para quem). "Os dados começam em tal data" leva o consultor a propor checagens que não mudam nada.
 - **Honesto sobre fraquezas.** O consultor só ajuda se vir os pontos fracos. Não vender o projeto.
 - **Tamanho:** entre 1.500 e 4.000 palavras. O que passar disso vira apêndice ou fica de fora.
 - Português claro (regras do `no-ai-slop` e, se o projeto tiver, do método do manual para leigos).
@@ -117,12 +121,13 @@ Todo termo técnico, jurídico, estatístico ou sigla que aparece acima.
 6. As divergências entre documento e código estão na seção 7?
 7. Todo resultado nulo diz qual o menor efeito que o teste conseguiria ver? Toda medição diz quantos casos a sustentam?
 8. Cada viés óbvio tem, na seção 7, uma linha dizendo o que já se faz contra ele?
+9. Todo valor de campo citado como risco foi conferido na base? Toda lacuna de dado diz qual parte falta (entrada, saída, período)?
 
 ## Quando a resposta do consultor voltar
 
 Se o usuário colar ou anexar a resposta:
 1. Salve a resposta como `docs/consultoria/AAAA-MM-DD-<modulo>-resposta-<consultor>.md`.
-2. **Antes de triar, faça as checagens baratas** que o consultor marcou como [provável], quando der para fazer em minutos com os dados ou a fonte real. Uma premissa errada do consultor pode derrubar um ponto inteiro, e uma certa pode abrir uma frente nova.
+2. **Antes de triar, faça as checagens baratas** que o consultor marcou como [provável], e confira toda citação jurídica ou de jurisprudência (mesmo as marcadas como [certeza]) na fonte oficial; citação não encontrada fica [não verificado] e não sustenta ação, quando der para fazer em minutos com os dados ou a fonte real. Uma premissa errada do consultor pode derrubar um ponto inteiro, e uma certa pode abrir uma frente nova.
 3. Triagem num arquivo `...-triagem.md`, com:
    - as checagens feitas, cada uma com o que foi visto;
    - a tabela: # | ponto do consultor | procede? (sim / em parte / não, com motivo) | ação proposta | custo (baixo, médio ou alto);
