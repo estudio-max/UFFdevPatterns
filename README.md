@@ -1,5 +1,7 @@
 # UFFdevPatterns
 
+![UFFDevPatterns — método de desenvolvimento com IA: entender, documentar, implementar e validar. Fanara Labs.](uffdevpatterns-banner.svg)
+
 Plugin do Claude Code (e skill de agente) com o padrão de trabalho usado nos projetos: **entender e documentar antes de mexer, provar com teste e pipeline depois de mexer.**
 
 Reúne duas disciplinas que só funcionam juntas:
