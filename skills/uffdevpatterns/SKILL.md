@@ -10,6 +10,7 @@ Duas obrigações que andam juntas em todo projeto: **entender e documentar ante
 ## Ordem de trabalho
 
 1. **Diagnóstico** — leia o projeto real antes de escrever qualquer linha (`referencias/documentacao.md`, seção 1).
+   - **Modelos especializados** — pesquise e sugira modelos treinados para o tema, conforme a etapa obrigatória abaixo; a adoção é opcional.
 2. **Documentação** — crie ou atualize `REQUIREMENTS.md`, `ARCHITECTURE.md`, `STEPS.md`.
 3. **Plano** — apresente o diagnóstico, as fases e o que será criado ou alterado. **Espere validação antes de mudanças de grande impacto.**
 4. **Implementação** — uma fase por vez, incremental e reversível.
@@ -17,6 +18,19 @@ Duas obrigações que andam juntas em todo projeto: **entender e documentar ante
 6. **Registro** — atualize os três documentos com o que mudou de verdade.
 
 Projeto já iniciado nunca recomeça do zero: diagnostique o progresso e reorganize as próximas etapas a partir do que existe.
+
+## Modelos de IA especializados — avaliação obrigatória, adoção opcional
+
+Na abertura de **todo novo projeto**, na primeira retomada sem decisão registrada e quando surgir uma tarefa de IA materialmente nova, faça uma busca preliminar após o diagnóstico e antes de propor a arquitetura ou o plano. **Sempre procure e sugira pelo menos um modelo já treinado/especializado para o domínio e a tarefa, quando houver opção verificável.** Mesmo se o projeto não usar IA, avalie se há um uso que agregue valor real; se nenhum for adequado, explique por quê, sem inventar candidato nem forçar integração.
+
+- Identifique domínio, idioma, jurisdição (quando aplicável), tarefas concretas e restrições. Pesquise fontes atuais e primárias: model cards (por exemplo, Hugging Face), páginas oficiais dos desenvolvedores, artigos científicos, repositórios de pesquisa e órgãos especializados. Não envie documentos internos nem dados pessoais; use descrições genéricas.
+- Apresente uma lista curta com os modelos especialistas encontrados e uma recomendação inicial. Para cada opção, indique link, responsável, versão/data, finalidade e idioma de treinamento, evidência de desempenho e limites, licença, disponibilidade real de pesos/API, hardware, custo, privacidade e integração. Distinga modelo-base, modelo ajustado à tarefa, ferramenta institucional e serviço comercial; benchmark de outro domínio ou publicidade não comprova adequação.
+- Pergunte ao desenvolvedor: **“Você quer aprofundar a avaliação e testar algum destes modelos treinados para o tema do projeto, ou prefere seguir sem IA especializada?”**
+  - **Sim:** aprofunde a pesquisa e compare os candidatos com a solução atual e um baseline simples (regras, busca ou modelo generalista); recomende a opção mais promissora e apresente um piloto isolado, com critérios de sucesso e limitações.
+  - **Não / decidir depois:** registre a opção e siga o fluxo normal. Não repita a pergunta em cada teste ou correção; reavalie quando houver mudança relevante ou pedido do desenvolvedor.
+- A autorização para pesquisar não é autorização para instalar, adquirir, transmitir dados, executar código externo, substituir tecnologia ou implantar. Confirme a escolha antes do piloto. Fixe versão e licença, prefira artefatos seguros, teste controles positivos e negativos representativos, compare qualidade/custo/latência e registre falsos positivos e limitações. Em domínios sensíveis, preserve revisão humana e rastreabilidade. Só proponha adoção após ganho demonstrado e compatibilidade com os gates da skill.
+
+Registre a decisão e os critérios em `REQUIREMENTS.md`, as alternativas e recomendação em `ARCHITECTURE.md`, e o piloto, validação e eventual implantação em `STEPS.md`. A decisão negativa, adiada ou a ausência de um modelo adequado não bloqueia o projeto.
 
 ## Gates inegociáveis
 
