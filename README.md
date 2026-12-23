@@ -59,6 +59,10 @@ A skill entra sozinha ao iniciar ou retomar um projeto, antes de funcionalidade 
 /uffdevpatterns:uffdevpatterns   (plugin)
 ```
 
+### Modelos de IA especializados
+
+Em todo novo projeto, e na retomada sem decisão registrada, a skill pesquisa e sugere modelos treinados para o tema antes do plano. Compara alternativas e pergunta se o desenvolvedor quer aprofundar a avaliação e testar algum. A adoção é opcional: sem opção adequada, o projeto segue normalmente.
+
 ### Dossiê para consultor externo
 
 Quando um módulo fica complexo e vale ouvir outro olhar (uma pessoa experiente ou outra IA, como Kimi ou DeepSeek), peça no chat:
